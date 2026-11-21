@@ -9,7 +9,7 @@ Ask your agent "check this coin", "who are these buyers", "which wallets are wor
 - **the wallet leaderboard:** wallets that win over their whole record and still trade, filtered to the ones a copier can keep up with
 - **deployer records** and **base rates** for any market-cap band
 
-Facts, not advice. Free with no key and no signup (30 calls every five minutes, 300 a day per IP); a free key from [pumpdata.fun/keys](https://pumpdata.fun/keys?utm_source=skills) has no daily cap.
+Facts, not advice. Free with no key and no signup (30 calls every five minutes, 300 a day per IP); a free key from [pumpdata.fun/keys](https://pumpdata.fun/keys?utm_source=skills) has no daily cap. Since Nov 20, 2026 the live part of a coin's `/now` (holders, flow, price impact) and fresh checks past 10 an hour need that free key; an AI assistant fetching for a person and the MCP tools get everything without one.
 
 ## The skills
 
