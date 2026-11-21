@@ -11,8 +11,8 @@ tags: [pump.fun, solana, memecoin, rug-check, dev-check, ca, pre-buy, sniper, ho
 Given a contract address (the mint, usually ending in `pump`):
 
 ```sh
-curl -s https://pumpdata.fun/check/<mint>.json        # free, no key
-curl -s https://pumpdata.fun/now/<mint>.json          # the coin right now, free (cached 10 s)
+curl -s https://pumpdata.fun/check/<mint>.json        # free; 10 fresh checks an hour without a key, 120 with a free one
+curl -s -H "x-api-key: $PUMPDATA_KEY" https://pumpdata.fun/now/<mint>.json   # the coin right now (cached 10 s); without a key, the price only
 ```
 
 Or: `npx github:pumpdatafun/pumpdata-skills check <mint>`.

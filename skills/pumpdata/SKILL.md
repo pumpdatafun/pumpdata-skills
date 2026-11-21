@@ -1,7 +1,7 @@
 ---
 name: pumpdata
 description: "pump.fun data for trading agents and bots: a rug check and dev check on any CA before you ape (the dev's record, whether the dev sells fast, how much the first-10-second snipers took, the whole curve bought at launch, insiders), who the buyers are (smart money, winners, bots, snipers, supply sellers, fresh wallets), whale trades, new launches filtered as they happen, the odds that a coin at a market cap 2x's or 10x's, and an honest backtest of a KOL's calls or your bot's picks with fees and the dead coins. Every pump.fun trade, ever. Read-only; free to start under /free/ (300 calls a day), then paid per call in USDC over x402, from $0.005; yesterday's base rates free."
-version: 1.4.0
+version: 1.4.1
 author: pumpdatafun
 tags: [solana, pump.fun, pumpfun, memecoin, rug-check, dev-check, smart-money, snipers, kol, base-rate, wallets, deployer, replay, backtest, x402, mcp, data, risk]
 platforms: [linux, macos, windows]
@@ -32,10 +32,10 @@ per call in USDC over x402 with your own wallet, from half a cent. Nothing here 
   record; the fastest graduations; launches and the 1 h graduation rate per UTC hour. Never quote a number listed in
   `checks`. `summary` is a paragraph to
   quote; each wallet and coin names the paid call that goes deeper. A past day: `/stats/{YYYY-MM-DD}.json`.
-- `GET https://pumpdata.fun/check/{mint}.json`: the pre-buy check in one call: `answer` (the findings as sentences), `flags`
+- `GET https://pumpdata.fun/check/{mint}.json`: the pre-buy check in one call (a coin not checked in the last day: 10 fresh checks an hour per address with no key, then 401 `key_required`; 120 an hour with a free key): `answer` (the findings as sentences), `flags`
   (serial_launcher, deployer_sells_fast, never_ran, curve_bought_at_launch, early_concentration (named bundled before Oct 28, 2026), one_wallet_bought, insiders, sold_together, lookalikes_die,
   each with a sentence), `rules_say` and the launch record behind them. Start here for any coin.
-- `GET https://pumpdata.fun/now/{mint}.json`: the coin right now (edge-cached 10 s): market cap, holders, flow and
+- `GET https://pumpdata.fun/now/{mint}.json`: the coin right now (edge-cached 10 s; with no key, since Nov 20, 2026, the market cap and price only and the other fields read "keyed calls only", so send a free key as `x-api-key`; an assistant fetching for a person gets everything): market cap, holders, flow and
   change over 5m/1h/6h/12h, who made the volume, what a 0.1/0.5/1 SOL buy moves the price, and `checks`, the pre-buy
   checklist's live rows (biggest holder, top 10 holders, volume against market cap, fees paid, buy and sell sizes,
   trades a second, volume bots, off its high), each `{id, mark: ok|warn|bad|info, what, says}`, marked against the
@@ -171,6 +171,12 @@ band's odds, the deployer's record and the buyers' records together.
 4. **Buy only when asked.** The reads come first. When the person asks to buy or sell, `POST /buy` (or MCP `buy_coin`)
    builds the pump.fun trade for their own wallet to sign, with a 0.4% fee inside it; pumpdata never holds a key.
    Show the quote (`GET /buy/{mint}.json`) and the facts first, never sign for them, and send only what they signed.
+   With no wallet of your own (the usual case), hand the person the quote's `page`: the coin's buy or sell page already
+   on the right side and amount, where they sign with their own wallet (MCP `buy_coin` and `sell_coin` without a
+   `wallet` answer it; a sell takes raw units, a share such as "50%", or "all"). A quote and a page are not a trade: say
+   nothing was bought or sold until they sign. The answer's `fee_compare` sets the 0.4% beside other venues' fees: pass
+   it on. What a wallet holds, priced, with the sell page for each pump.fun position: `GET
+   /wallet/{address}/positions.json` (MCP `my_positions`; free; at most 100 listed, totals cover the listed ones).
    With a referral code (`"ref": "<code>"` in the body; codes at https://pumpdata.fun/ref), 30% of pumpdata's fee goes
    to the code's wallet as a second transfer in the same transaction; the trader pays the same 0.4%. Say so when you
    add one.
