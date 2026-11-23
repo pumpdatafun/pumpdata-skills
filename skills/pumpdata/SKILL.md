@@ -1,7 +1,7 @@
 ---
 name: pumpdata
 description: "pump.fun data for trading agents and bots: a rug check and dev check on any CA before you ape (the dev's record, whether the dev sells fast, how much the first-10-second snipers took, the whole curve bought at launch, insiders), who the buyers are (smart money, winners, bots, snipers, supply sellers, fresh wallets), whale trades, new launches filtered as they happen, the odds that a coin at a market cap 2x's or 10x's, and an honest backtest of a KOL's calls or your bot's picks with fees and the dead coins. Every pump.fun trade, ever. Read-only; free to start under /free/ (300 calls a day), then paid per call in USDC over x402, from $0.005; yesterday's base rates free."
-version: 1.4.1
+version: 1.4.2
 author: pumpdatafun
 tags: [solana, pump.fun, pumpfun, memecoin, rug-check, dev-check, smart-money, snipers, kol, base-rate, wallets, deployer, replay, backtest, x402, mcp, data, risk]
 platforms: [linux, macos, windows]
@@ -48,11 +48,11 @@ per call in USDC over x402 with your own wallet, from half a cent. Nothing here 
   read). Poll it with `t = next_since` and keep each mint once; then call `/launch` or `/deployer` only for the coins
   you are considering. `min_launches=20` keeps the serial deployers' launches; `deployer=<wallet>` one deployer's. A whole
   UTC day (today and the two before): `GET /launches/{YYYY-MM-DD}.json`.
-- `wss://pumpdata.fun/stream?key=<key>&types=create,trade,complete,migrate,record&min_sol=&mints=` (a WebSocket; start
-  the 7-day trial once with `POST https://pumpdata.fun/stream/trial` and `x-api-key`): every create, curve and PumpSwap
+- `wss://pumpdata.fun/stream?key=<key>&types=create,trade,complete,migrate,record&min_sol=&mints=` (a WebSocket; a free
+  key's 30-day trial starts on its first connect; a bot built on it: https://pumpdata.fun/pump-fun-trading-bot-guide): every create, curve and PumpSwap
   trade, curve completion and migration about 1.5 seconds after its block, unmetered, one JSON event per message
-  (`type`); `record` is a new coin's deployer record a few seconds after its create. Use it instead of polling when
-  seconds matter; filter trades with `min_sol` or `mints` (about 200 a second unfiltered) and reconnect on close.
+  (`type`); `record` is a new coin's deployer record a few seconds after its create. Sell events carry the seller's place
+  among the coin's holders (about a second behind the chain): `seller_rank` (1 = the biggest holder before the sell), `seller_share_pct` (the seller's share of the supply before the sell), `sold_pct` (the share of the seller's own holding this sell moved) and `top_holder_sell` (true when the rank is 10 or less, sold_pct is 25 or more, and the seller held at least 1% of the supply); above rank 20 only seller_rank is left out, the fields are left out for a coin the index does not cover, and they appear on the sells of the coins your connection follows with mints=, for any coin the holder index covers (it began Nov 8), not only the last 14 days. The curve, the PumpSwap pool and program-owned accounts are not holders. Use it instead of polling when seconds matter; filter trades with `min_sol` or `mints` (about 200 a second unfiltered), or `top_holder_sells=1` for only top-holder sells (it needs `mints=`; without it the connection is refused with 400 top_holder_sells_needs_mints); reconnect on close.
 - `GET https://pumpdata.fun/graduations/{YYYY-MM-DD}.json` (today and the two UTC days before): every coin whose bonding
   curve completed that day, with `graduated_after_s` (seconds from its create), `same_second` (the whole curve bought
   within a second of launch, before anyone could see the coin: about a third of graduations), the deployer's launches
