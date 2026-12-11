@@ -1,13 +1,15 @@
 {
   "name": "pumpdata",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "pump.fun data for coding and trading agents: six skills. A rug check and dev check on any CA before you ape, a dev-wallet watch (dev sold, dev launched again), a new-launch filter for sniper bots, the smart-money wallets worth following, and an honest audit of a KOL's calls with fees and the dead coins. Every pump.fun trade, ever. Read-only; free to start, no key.",
   "type": "module",
   "bin": {
-    "pumpdata": "cli/pumpdata.mjs"
+    "pumpdata": "cli/pumpdata.mjs",
+    "pumpdata-mcp": "mcp/server.mjs"
   },
   "files": [
     "cli/",
+    "mcp/",
     "skills/",
     "README.md",
     "LICENSE"

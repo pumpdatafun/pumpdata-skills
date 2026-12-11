@@ -62,6 +62,14 @@ Add `"headers": { "x-api-key": "pdk_..." }` with a free key from [pumpdata.fun/k
 
 **TradingAgents:** five pump.fun tools for its analysts, point-in-time like its own: [examples/tradingagents](examples/tradingagents).
 
+**A client that runs a local command instead of a URL:** `mcp/server.mjs` is the same server over stdio, with no dependencies (Node 18+). It forwards each message to `https://pumpdata.fun/mcp`, so the tools and answers are the hosted ones. Set `PUMPDATA_API_KEY` to send a free key.
+
+```json
+{ "mcpServers": { "pumpdata": { "command": "npx", "args": ["-y", "-p", "github:pumpdatafun/pumpdata-skills", "pumpdata-mcp"] } } }
+```
+
+Or from a clone: `node mcp/server.mjs`, or `docker build -t pumpdata-mcp . && docker run -i --rm pumpdata-mcp`.
+
 **Any other agent:** point it at [pumpdata.fun/skill.md](https://pumpdata.fun/skill.md), [pumpdata.fun/llms.txt](https://pumpdata.fun/llms.txt) or the [OpenAPI spec](https://pumpdata.fun/openapi.json).
 
 ## The CLI
