@@ -24,8 +24,7 @@ tags: [pump.fun, solana, memecoin, new-launches, sniper, filter, screener, alert
 4. Hand the short list on (an alert, a channel, a human). With `min_launches=20` the feed returns only serial
    deployers' launches; with `deployer=<wallet>` one deployer's.
 
-For seconds instead of a minute: the stream, `wss://pumpdata.fun/stream?key=<key>&types=create,record` (7-day free
-trial on a free key); `record` is each new coin's deployer record a few seconds after its create.
+For seconds instead of a minute: the stream: `wss://pumpdata.fun/stream?types=create` is free without a key (every create, completion and migration); with a key (the whole stream is free on every API key while the beta runs), `wss://pumpdata.fun/stream?key=<key>&types=create,record` adds `record`, each new coin's deployer record a few seconds after its create.
 
 ## Check the rules before trusting them
 

@@ -1,7 +1,7 @@
 ---
 name: pump-dev-watch
 description: "Watch a pump.fun coin's dev (deployer) wallet: alert when the dev sells, and when the same dev launches a new coin. Use when holding or about to buy a pump.fun memecoin, or tracking a deployer, sniper or serial launcher on Solana. Free to start, no key."
-version: 1.0.0
+version: 1.1.0
 author: pumpdatafun
 tags: [pump.fun, solana, memecoin, dev, deployer, dev-sold, rug, alerts, stream]
 ---
@@ -17,7 +17,7 @@ fast exit on its own coins is a serial launcher; say the numbers.
 
 ## 2. Watch for the dev selling
 
-**Live, within seconds (the stream; 7-day free trial on a free key from https://pumpdata.fun/keys):**
+**Live, within seconds (the stream; free without a key during the beta period (every event, in 15-minute sessions), the whole stream free on every API key while the beta runs: https://pumpdata.fun/pump-fun-stream):**
 
 ```
 POST https://pumpdata.fun/stream/trial            (header x-api-key: pdk_...; once)
@@ -25,7 +25,7 @@ wss://pumpdata.fun/stream?key=<key>&types=trade&mints=<mint>
 ```
 
 Every message is one JSON event. Alert on `type == "trade"`, `wallet == <deployer>`, `side == "sell"`; report `sol`
-and `token_amount`. Reconnect on close.
+and `token_amount`. Sell events of the coins your connection follows with `mints=` also carry the seller's place among the coin's holders: `seller_rank`, `seller_share_pct`, `sold_pct` and `top_holder_sell` (true when a top-10 holder with at least 1% of the supply sells 25% or more of its holding); with `top_holder_sells=1` and `mints=` the stream sends only those. Reconnect on close.
 
 **Free, no key, by polling every 30-60 s:** `GET https://pumpdata.fun/trades/large.json?wallet=<deployer>&min_usd=1000`
 lists the dev's trades of $1,000 or more in the last hour (`side`, `sol`, `usd`, `mint`, `at`). Smaller sells do not
